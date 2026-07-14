@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  SETUP — two things before you deploy:
+  1. Change CONTACT_EMAIL below (in the <script> at the bottom)
+     to your real email. That one line updates every link.
+  2. The "request the form" button emails you; if you later
+     make a free Tally form, swap that button's href to it.
+  Everything else is ready. No build step. Deploy to Vercel.
+  ============================================================
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trash Recon Labs — Free &amp; Pay-What-You-Can Build Help</title>
+<meta name="description" content="Done-for-you accessibility and build help. Free if you can't pay. Sliding scale if you can. No calls, no pressure, privacy-first." />
+<style>
+  :root{
+    --bg:#0e1116;
+    --panel:#151b22;
+    --panel-2:#1b232c;
+    --ink:#e7edf3;
+    --muted:#9aa7b4;
+    --line:#26313c;
+    --accent:#7dd3c0;
+    --accent-2:#b8a6f0;
+    --warn:#f0b86a;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:10;background:rgba(14,17,22,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{font-weight:700;letter-spacing:.3px}
+  .logo span{color:var(--accent)}
+  .nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
+  .nav a:hover{color:var(--ink)}
+  section{padding:64px 0}
+  .hero h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:0 0 16px;font-weight:800}
+  .hero p.lead{font-size:19px;color:var(--muted);max-width:700px;margin:0 0 28px}
+  .badge{display:inline-block;background:var(--panel-2);border:1px solid var(--line);color:var(--accent);
+    padding:6px 12px;border-radius:999px;font-size:13px;margin-bottom:22px}
+  .cta{display:inline-block;background:var(--accent);color:#06231d;font-weight:700;
+    padding:14px 22px;border-radius:12px;text-decoration:none;font-size:16px}
+  .cta:hover{filter:brightness(1.05)}
+  .cta.secondary{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  .btnrow{display:flex;gap:14px;flex-wrap:wrap}
+  h2{font-size:clamp(22px,3vw,30px);margin:0 0 10px}
+  .sub{color:var(--muted);margin:0 0 36px;max-width:660px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card h3{margin:0 0 6px;font-size:19px}
+  .price{font-size:26px;font-weight:800;margin:14px 0 4px}
+  .price small{font-size:13px;color:var(--muted);font-weight:500}
+  .card ul{margin:14px 0 0;padding-left:18px;color:var(--muted)}
+  .card li{margin:6px 0}
+  .tag{display:inline-block;font-size:12px;color:var(--accent-2);border:1px solid var(--line);
+    border-radius:6px;padding:2px 8px;margin-bottom:10px}
+  .free .tag{color:var(--accent)}
+  .story{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+  .story p{color:var(--muted);margin:0 0 14px}
+  .story p strong{color:var(--ink)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:8px}
+  .step{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .step .n{color:var(--accent);font-weight:800;font-size:14px}
+  .step h4{margin:8px 0 6px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:14px}
+  .intake{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line);
+    border-radius:var(--radius);padding:32px;text-align:center}
+  .intake p{color:var(--muted);max-width:560px;margin:0 auto 22px}
+  .faq{display:grid;gap:12px;margin-top:8px}
+  .faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+  .faq summary{cursor:pointer;font-weight:600}
+  .faq p{color:var(--muted);margin:10px 0 0}
+  .mutual{display:flex;gap:18px;flex-wrap:wrap;align-items:center;background:var(--panel-2);
+    border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:24px}
+  .mutual .big{font-size:34px;font-weight:800;color:var(--accent);line-height:1}
+  .mutual p{margin:0;color:var(--muted);flex:1;min-width:240px}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+  a.inline{color:var(--accent);text-decoration:none}
+  a.inline:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">trash<span>·</span>recon labs</div>
+    <nav>
+      <a href="#tiers">Tiers</a>
+      <a href="#why">Why free</a>
+      <a href="#how">How it works</a>
+      <a href="#intake">Get help</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="badge">Free if you can't pay · Sliding scale if you can · No calls</div>
+    <h1>You build the thing. I'll make it usable, private, and shipped — for free or whatever you can spare.</h1>
+    <p class="lead">Done-for-you accessibility and build help for creators who'd rather write than talk.
+    If you're anxious, disabled, or just locked out of traditional work — this is <strong>free</strong>.
+    If you've got a little breathing room, pay what you can. Nobody has to be on a call.</p>
+    <div class="btnrow">
+      <a class="cta" href="mailto:hello@trashreconlabs.com?subject=Free%20spot%20or%20help&body=What%20I%20need%3A%0A%0ALinks%20%2F%20repo%3A%0A%0AI%27d%20like%20a%20%3A%20free%20spot%20%2F%20sliding%20scale%20%2F%20sponsor%0A%0ANotes%3A">Ask for help (written)</a>
+      <a class="cta secondary" href="mailto:hello@trashreconlabs.com?subject=Request%20the%20async%20form&body=I%27d%20prefer%20a%20form%20over%20plain%20email%2C%20please.%0A%0AWhat%20I%20need%3A%0A">Or request the form</a>
+    </div>
+  </div>
+</section>
+
+<section id="tiers">
+  <div class="wrap">
+    <h2>Three ways in. All async, all no-pressure.</h2>
+    <p class="sub">Pick the one that fits your week. There's no wrong door, and you can move between them anytime.</p>
+    <div class="cards">
+
+      <div class="card free">
+        <span class="tag">Free</span>
+        <h3>Free Spot</h3>
+        <div class="price">$0</div>
+        <ul>
+          <li>For you if employability is hard right now — anxiety, disability, broke, between jobs</li>
+          <li>Full accessibility rescue <em>or</em> a "ship it" build</li>
+          <li>No questions, no call, no proof required</li>
+          <li>A few free spots open each month, funded by people who pay it forward</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="tag">Sliding scale</span>
+        <h3>Pay What You Can</h3>
+        <div class="price">You decide</div>
+        <ul>
+          <li>Name the number. $20, $80, $200 — your call, no judgment</li>
+          <li>Same work as the free spot, just on your timeline</li>
+          <li>Written quote first, you approve before anything moves</li>
+          <li>Helps keep the free spots open for the next person</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="tag">Pay it forward</span>
+        <h3>Sponsor a Build</h3>
+        <div class="price">$250+</div>
+        <ul>
+          <li>Cover a free spot for someone who can't pay</li>
+          <li>Optional: I'll pass along a thank-you note (anonymous if you want)</li>
+          <li>This is the engine that keeps the free tier alive</li>
+          <li>Creators who got help free often come back and sponsor later</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="mutual">
+      <div class="big">↺</div>
+      <p><strong>Mutual aid, not charity.</strong> The people who get a free build today are often the ones sponsoring someone else's tomorrow.
+      It's a circle, not a handout — and it's how this stays free for the people who need it most.</p>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="story">
+      <h2>Why this is free for the people who need it</h2>
+      <p><strong>Because the folks who need this most are exactly the ones who can't pay.</strong> Severe anxiety, disability, no mask, no safe way to be on a call — traditional employability rates for people like us are brutal. That's not a personal failure. That's the system.</p>
+      <p>So the help is <strong>free for anyone who's locked out of regular work</strong> because of it. No application gauntlet, no proving you're struggling enough. You say you need it; it's free.</p>
+      <p>And it's all <strong>written, async, privacy-first, no Google lock-in</strong> — because the whole point is that you never have to be braver than you are today to get your thing built and shipped.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Four written steps. You stay behind your mask the entire time.</p>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h4>Written ask</h4><p>You tell me what you need and any links. No meeting, no voice, no face.</p></div>
+      <div class="step"><div class="n">02</div><h4>Plain reply</h4><p>I write back with what I'll do and what it costs you (often $0). You approve.</p></div>
+      <div class="step"><div class="n">03</div><h4>I build</h4><p>You go live your life. I send progress notes, not pings, not calls.</p></div>
+      <div class="step"><div class="n">04</div><h4>You review</h4><p>You see it running, approve, and get the repo + keys. Done.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="intake">
+  <div class="wrap">
+    <div class="intake">
+      <h2>Get help — or pay it forward</h2>
+      <p>No call. No pressure. Tell me what you're building or fixing, or say you'd like to sponsor a free spot.
+      Take your time — the form doesn't expire and there's no timer.</p>
+      <div class="btnrow" style="justify-content:center">
+        <a class="cta" href="mailto:hello@trashreconlabs.com?subject=Free%20spot%20or%20help&body=What%20I%20need%3A%0A%0ALinks%20%2F%20repo%3A%0A%0AI%27d%20like%20a%20%3A%20free%20spot%20%2F%20sliding%20scale%20%2F%20sponsor%0A%0ANotes%3A">Email me (written)</a>
+        <a class="cta secondary" href="mailto:hello@trashreconlabs.com?subject=Request%20the%20async%20form&body=I%27d%20prefer%20a%20form%20over%20plain%20email%2C%20please.%0A%0AWhat%20I%20need%3A%0A">Or request the form</a>
+      </div>
+      <p style="margin-top:18px;font-size:13px;color:var(--muted)">Everything is written. No call, no camera, no timer. Reply whenever you've got the spoons.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    trash·recon labs — built async, by someone who gets it. · <a class="inline" href="mailto:hello@trashreconlabs.com">hello@trashreconlabs.com</a>
+  </div>
+</footer>
+
+<script>
+  // === SETUP: change this one line to your real email address ===
+  const CONTACT_EMAIL = "hello@trashreconlabs.com";
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){
+    var parts = a.getAttribute('href').split('?');
+    a.href = "mailto:" + CONTACT_EMAIL + (parts[1] ? "?" + parts[1] : "");
+  });
+</script>
+
+</body>
+</html>
